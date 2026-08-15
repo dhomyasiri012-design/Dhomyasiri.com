@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DhomyAsiri Gaming</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:#fff;
+background:
+radial-gradient(circle at 20% 20%,#17345c 0,#080b12 35%),
+radial-gradient(circle at 80% 80%,#3b145c 0,#080b12 35%);
+min-height:100vh;
+}
+
+header{
+background:#070a10dd;
+backdrop-filter:blur(10px);
+border-bottom:1px solid #263957;
+padding:18px;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+font-size:27px;
+font-weight:bold;
+text-align:center;
+margin-bottom:15px;
+text-shadow:0 0 15px #168cff;
+}
+
+.logo span{color:#168cff}
+
+.container{
+max-width:1100px;
+margin:auto;
+}
+
+.search{
+width:100%;
+padding:14px;
+border-radius:12px;
+border:1px solid #30435f;
+background:#0b111c;
+color:#fff;
+font-size:16px;
+outline:none;
+}
+
+.tabs{
+display:flex;
+gap:8px;
+overflow:auto;
+margin-top:14px;
+}
+
+button{
+border:1px solid #344966;
+background:#142033;
+color:white;
+padding:10px 17px;
+border-radius:10px;
+cursor:pointer;
+}
+
+button.active,
+button:hover{
+background:#168cff;
+box-shadow:0 0 15px #168cff55;
+}
+
+.hero{
+margin:25px 0;
+padding:30px 20px;
+border-radius:20px;
+text-align:center;
+background:
+linear-gradient(135deg,#102d4d,#26133b);
+border:1px solid #304866;
+box-shadow:0 0 30px #0008;
+}
+
+.hero h1{
+font-size:30px;
+margin:0 0 10px;
+}
+
+.hero p{
+color:#aab8ca;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
+gap:16px;
+}
+
+.card{
+background:#101722dd;
+border:1px solid #273a54;
+border-radius:16px;
+overflow:hidden;
+transition:.2s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:#168cff;
+box-shadow:0 0 20px #168cff33;
+}
+
+.cover{
+height:190px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:60px;
+background:
+linear-gradient(145deg,#173454,#27143d);
+}
+
+.info{
+padding:13px;
+}
+
+.title{
+font-weight:bold;
+font-size:16px;
+}
+
+.meta{
+color:#8e9db1;
+font-size:13px;
+margin:7px 0 10px;
+}
+
+.play{
+width:100%;
+background:#168cff;
+font-weight:bold;
+}
+
+.empty{
+text-align:center;
+color:#8997a9;
+padding:40px;
+}
+
+footer{
+text-align:center;
+color:#68778b;
+padding:35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="container">
+
+<div class="logo">
+🎮 Dhomy<span>Asiri</span>
+</div>
+
+<input
+id="search"
+class="search"
+placeholder="🔎 ابحث عن لعبة..."
+>
+
+<div class="tabs">
+
+<button class="active" data-platform="ALL">
+الكل
+</button>
+
+<button data-platform="PS2">
+PS2
+</button>
+
+<button data-platform="PS3">
+PS3
+</button>
+
+<button data-platform="PS4">
+PS4
+</button>
+
+<button data-platform="PS5">
+PS5
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<main class="container">
+
+<section class="hero">
+
+<h1>🔥 DhomyAsiri Gaming</h1>
+
+<p>
+ألعابك المفضلة في مكان واحد
+</p>
+
+</section>
+
+
+<div id="games" class="grid"></div>
+
+</main>
+
+
+<footer>
+DhomyAsiri © 2026
+</footer>
+
+
+<script>
+
+const games=[
+
+{
+name:"Racing Demo",
+platform:"PS2",
+icon:"🏎️",
+genre:"Racing"
+},
+
+{
+name:"Action Demo",
+platform:"PS3",
+icon:"⚔️",
+genre:"Action"
+},
+
+{
+name:"Football Demo",
+platform:"PS3",
+icon:"⚽",
+genre:"Sports"
+},
+
+{
+name:"Racing Demo",
+platform:"PS4",
+icon:"🏁",
+genre:"Racing"
+},
+
+{
+name:"Adventure Demo",
+platform:"PS4",
+icon:"🗺️",
+genre:"Adventure"
+},
+
+{
+name:"Space Demo",
+platform:"PS5",
+icon:"🚀",
+genre:"Action"
+},
+
+{
+name:"Robot Demo",
+platform:"PS5",
+icon:"🤖",
+genre:"Adventure"
+}
+
+];
+
+let platform="ALL";
+
+function render(){
+
+let q=
+document.getElementById("search")
+.value
+.toLowerCase();
+
+let list=games.filter(g=>
+(platform==="ALL"||g.platform===platform)&&
+g.name.toLowerCase().includes(q)
+);
+
+let box=document.getElementById("games");
+
+if(!list.length){
+
+box.innerHTML=
+'<div class="empty">ما لقينا ألعاب 😅</div>';
+
+return;
+
+}
+
+box.innerHTML=list.map(g=>`
+
+<div class="card">
+
+<div class="cover">
+${g.icon}
+</div>
+
+<div class="info">
+
+<div class="title">
+${g.name}
+</div>
+
+<div class="meta">
+${g.platform} • ${g.genre}
+</div>
+
+<button
+class="play"
+onclick="playGame('${g.name}')">
+
+▶ PLAY
+
+</button>
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+function playGame(name){
+
+alert(
+"🎮 "+name+
+"\\n\\nهذه لعبة تجريبية. أضف لعبة HTML5 أو مصدرًا مرخصًا لتشغيلها هنا."
+);
+
+}
+
+document
+.querySelectorAll(".tabs button")
+.forEach(btn=>{
+
+btn.onclick=()=>{
+
+document
+.querySelectorAll(".tabs button")
+.forEach(b=>
+b.classList.remove("active")
+);
+
+btn.classList.add("active");
+
+platform=
+btn.dataset.platform;
+
+render();
+
+};
+
+});
+
+document
+.getElementById("search")
+.oninput=render;
+
+render();
+
+</script>
+
+</body>
+</html>
